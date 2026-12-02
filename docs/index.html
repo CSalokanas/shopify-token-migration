@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify app delisted on 1 Jan 2027? What app owners need to do</title>
+<meta name="description" content="Shopify delists public apps that still use non-expiring offline access tokens on 1 January 2027, and their API calls fail from 1 April. A plain-English guide for app owners whose developer is gone.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5d58;--line:#e3e0d8;--accent:#0b6e4f;--warn:#a4400f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29c;--line:#2e2d2a;--accent:#4fc39a;--warn:#f0905a;--card:#1c1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.3rem;margin:44px 0 10px}
+p,li{color:var(--fg)}
+.lede{color:var(--muted);font-size:1.1rem}
+.dates{display:grid;gap:10px;margin:24px 0}
+.date{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.date b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cta{margin-top:40px;padding:22px;border:2px solid var(--accent);border-radius:12px;background:var(--card)}
+.cta a.btn{display:inline-block;margin-top:8px;padding:10px 18px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+code{background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:4px;font-size:.9em}
+small{color:var(--muted)}
+a{color:var(--accent)}
+@media (max-width:520px){.date{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Your Shopify app gets delisted on 1 January 2027 unless its tokens are migrated</h1>
+<p class="lede">If you own a public Shopify app (you bought it, or the developer who built it has moved on), Shopify will hide it from the App Store in a few weeks and then cut off its access to merchant stores. Here is what is happening, how to check if you are affected, and what fixing it involves.</p>
+
+<div class="dates">
+  <div class="date"><b>1 Jan 2027</b><span>Apps still using old "non-expiring" offline tokens are <strong>delisted</strong> from the Shopify App Store. No new installs.</span></div>
+  <div class="date"><b>15 Jan 2027</b><span>Merchants who use your app see a <strong>warning in their Shopify admin</strong>. Expect support emails and uninstalls.</span></div>
+  <div class="date"><b>1 Apr 2027</b><span>The app's calls to Shopify <strong>start failing</strong> (HTTP 403). Syncs, orders, emails, whatever your app does, stops working for existing customers.</span></div>
+</div>
+<p><small>Source: Shopify's own <a href="https://shopify.dev/changelog/migrate-to-expiring-offline-access-tokens-before-january-2027">developer changelog</a> and <a href="https://shopify.dev/docs/apps/build/authentication-authorization/migrate-to-expiring-offline-access-tokens">migration guide</a>. Shopify has said the later dates are not extra time to migrate.</small></p>
+
+<h2>What changed, in plain English</h2>
+<p>Your app holds a "key" for every store that installed it. Until now those keys never expired. Shopify now requires keys that expire after an hour and are renewed automatically with a second key. Your app needs two changes: <strong>new installs must get the new kind of key</strong>, and <strong>every existing key must be swapped</strong>. Merchants do not need to reinstall anything.</p>
+
+<h2>Am I affected?</h2>
+<table>
+<tr><th>Your situation</th><th>Affected?</th></tr>
+<tr><td>Public app listed in the Shopify App Store</td><td><strong>Yes</strong>, unless already migrated</td></tr>
+<tr><td>Unlisted public app installed on several stores</td><td><strong>Yes</strong></td></tr>
+<tr><td>Custom app built for a single store, or an app a merchant created in their own admin</td><td>No</td></tr>
+</table>
+<p><strong>Quick check (5 minutes):</strong> log in to the Shopify <em>Dev Dashboard</em> for your app, open <em>Logs</em>, set <em>Token type</em> to <code>Offline, non-expiring</code> and look at GraphQL and REST requests. If you see recent requests, your app is still on the old keys. Shopify may also have emailed you an "action required" notice.</p>
+
+<h2>What the fix involves</h2>
+<ol>
+<li><strong>Switch new installs</strong> to expiring tokens. On apps built from Shopify's template this is a one-line setting plus a redeploy; on other code it means changing how the app asks for and renews tokens.</li>
+<li><strong>Swap every stored token</strong> using Shopify's exchange endpoint. This step is <strong>irreversible</strong>: each old key dies the moment it is exchanged, so the new keys must be saved reliably. A crash halfway can cut stores off.</li>
+<li><strong>Save and renew</strong> the new keys in your database, and make sure the app refreshes them before they expire.</li>
+<li><strong>Verify</strong> in the Dev Dashboard that no old-style requests remain.</li>
+</ol>
+<p>If you have a developer, send them this page and Shopify's guide. It is usually a day of careful work. I published a free, tested <a href="https://github.com/CSalokanas/shopify-token-migration">open-source migration tool</a> that does step 2 with backups, a log and safe re-runs.</p>
+
+<h2>No developer? I can do it for you</h2>
+<table>
+<tr><th>Package</th><th>Includes</th><th>Price</th></tr>
+<tr><td>Template app<br><small>(Shopify Remix / React Router template)</small></td><td>Config change, deploy, migration of all stores, token write-back, verification, written report</td><td><strong>€690</strong> fixed</td></tr>
+<tr><td>Custom stack<br><small>(Express, PHP, Rails, other)</small></td><td>Same, plus adding token refresh to your code</td><td>from <strong>€1,290</strong></td></tr>
+</table>
+<p>How it works: a free 20-minute check of your setup, a fixed quote, then a test on a development store before anything touches your live installs. You keep full ownership of your code and credentials; access is removed when we are done.</p>
+
+<div class="cta">
+<strong>Get a free check before the 1 January delisting</strong>
+<p>Tell me the app name, where it is hosted, and roughly how many stores have it installed.</p>
+<a class="btn" href="mailto:christossalokanas@gmail.com?subject=Shopify%20token%20migration">Ask for a free check</a>
+</div>
+
+<p><small>Not affiliated with Shopify. Dates as published by Shopify on 27 Oct 2026; check the changelog for updates. Last updated 2 Dec 2026.</small></p>
+</main>
+</body>
+</html>
