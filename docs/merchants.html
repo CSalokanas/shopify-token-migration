@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify warning about an app's access tokens? What merchants should do</title>
+<meta name="description" content="From 15 January 2027 Shopify warns merchants about installed apps that still use non-expiring access tokens. What the warning means for your store and what to do before those apps stop working on 1 April.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5d58;--line:#e3e0d8;--accent:#0b6e4f;--warn:#a4400f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29c;--line:#2e2d2a;--accent:#4fc39a;--warn:#f0905a;--card:#1c1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.3rem;margin:40px 0 10px}
+.lede{color:var(--muted);font-size:1.1rem}
+.box{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:20px 0}
+.box b{color:var(--warn)}
+.cta{margin-top:36px;padding:22px;border:2px solid var(--accent);border-radius:12px;background:var(--card)}
+.cta a.btn{display:inline-block;margin-top:8px;padding:10px 18px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+small{color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Shopify is warning you about one of your apps. Here's what to do.</h1>
+<p class="lede">From 15 January 2027, Shopify shows a warning in your admin for installed apps that still use an outdated kind of access key. This is a problem with the app, not with your store.</p>
+
+<div class="box"><b>The deadline that matters: 1 April 2027.</b> From then on, Shopify blocks those apps' requests. Whatever the app does for you (reviews, upsells, syncing, emails, shipping labels) can stop working without notice.</div>
+
+<h2>What to do, in order</h2>
+<ol>
+<li><strong>Note which app the warning names.</strong> Take a screenshot.</li>
+<li><strong>Contact the app's support</strong> (App Store listing, "Support" link) and ask: "Will you migrate to expiring offline access tokens before 1 April 2027?" Most active developers already have this in hand.</li>
+<li><strong>No answer within a week, or the app looks abandoned</strong> (no updates, no replies)? Start looking for a replacement app now, not in March. Moving data between apps takes time.</li>
+<li><strong>Check what depends on the app</strong>: theme sections, scripts, automations, product data. Removing it can leave broken pieces in your store.</li>
+</ol>
+
+<h2>Does this affect apps I built for my own store?</h2>
+<p>No. Custom apps made only for your store, and apps you created in your own admin, are not affected by this change.</p>
+
+<div class="cta">
+<strong>Stuck with an abandoned app your store depends on?</strong>
+<p>I can check what it touches in your store, help you move to a replacement, and clean up what it leaves behind. If you <em>own</em> the app, see the <a href="./">guide for app owners</a>.</p>
+<a class="btn" href="mailto:christossalokanas@gmail.com?subject=Shopify%20app%20warning">Ask for help</a>
+</div>
+
+<p><small>Not affiliated with Shopify. Dates from Shopify's <a href="https://shopify.dev/changelog/migrate-to-expiring-offline-access-tokens-before-january-2027">developer changelog</a> (27 Oct 2026) and <a href="https://community.shopify.dev/t/token-expiry-faq/39223">token expiry FAQ</a>. Last updated 2 Dec 2026. Page views are counted with hits.sh (no cookies, no personal profile).</small></p>
+<img src="https://hits.sh/csalokanas.github.io/shopify-token-migration/merchants.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0" referrerpolicy="no-referrer">
+</main>
+</body>
+</html>

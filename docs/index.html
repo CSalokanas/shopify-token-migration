@@ -50,6 +50,7 @@ a{color:var(--accent)}
 <tr><td>Unlisted public app installed on several stores</td><td><strong>Yes</strong></td></tr>
 <tr><td>Custom app built for a single store, or an app a merchant created in their own admin</td><td>No</td></tr>
 </table>
+<p><small>Run a Shopify store and got a warning about an app? See <a href="merchants.html">what merchants should do</a>.</small></p>
 <p><strong>Quick check (5 minutes):</strong> log in to the Shopify <em>Dev Dashboard</em> for your app, open <em>Logs</em>, set <em>Token type</em> to <code>Offline, non-expiring</code> and look at GraphQL and REST requests. If you see recent requests, your app is still on the old keys. Shopify may also have emailed you an "action required" notice.</p>
 
 <h2>What the fix involves</h2>
